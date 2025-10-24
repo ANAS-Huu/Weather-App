@@ -17,7 +17,7 @@ city = st.text_input("🏙 Enter city name:")
 
 if st.button("Check Weather"):
     if not city:
-        st.warning("⚠️ Please enter a city name.")
+        st.warning(" Please enter a city name.")
     else:
         try:
             params = {'q': city, 'appid': API_KEY, 'units': 'metric'}
@@ -25,12 +25,13 @@ if st.button("Check Weather"):
             data = response.json()
 
             if data.get('cod') == 200:
-                st.success(f"✅ Weather in {data['name']}")
+                st.success(f" Weather in {data['name']}")
                 st.metric("🌡 Temperature (°C)", f"{data['main']['temp']} °C")
                 st.metric("💧 Humidity", f"{data['main']['humidity']}%")
                 st.metric("💨 Wind Speed", f"{data['wind']['speed']} m/s")
                 st.write(f"☁ Condition: {data['weather'][0]['description'].title()}")
             else:
-                st.error(f"❌ {data.get('message', 'Unable to fetch weather data.')}")
+                st.error(f"{data.get('message', 'Unable to fetch weather data.')}")
         except Exception as e:
-            st.error(f"🚨 Error: {e}")
+            st.error(f"Error: {e}")
+
